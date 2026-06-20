@@ -1,66 +1,509 @@
-<!DOCTYPE html>
-<html lang="en">
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Edit Me</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <meta name="description" content="PeakForm Coaching helps busy people build strength, consistency, and confidence with practical training plans and accountability that fit real life." />
+  <title>PeakForm Coaching — Fitness coaching that fits real life</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bg: 'rgb(var(--color-bg) / <alpha-value>)',
+            bgSoft: 'rgb(var(--color-bg-soft) / <alpha-value>)',
+            card: 'rgb(var(--color-card) / <alpha-value>)',
+            text: 'rgb(var(--color-text) / <alpha-value>)',
+            muted: 'rgb(var(--color-muted) / <alpha-value>)',
+            border: 'rgb(var(--color-border) / <alpha-value>)',
+            accent: 'rgb(var(--color-accent) / <alpha-value>)',
+            accent2: 'rgb(var(--color-accent-2) / <alpha-value>)',
+            success: 'rgb(var(--color-success) / <alpha-value>)'
+          },
+          boxShadow: {
+            soft: '0 20px 60px rgba(15, 23, 42, 0.12)',
+            lift: '0 14px 36px rgba(15, 23, 42, 0.14)'
+          },
+          borderRadius: {
+            xl2: '1.5rem'
+          }
+        }
+      }
+    }
+  </script>
   <style>
     :root {
-      color-scheme: light;
+      --color-bg: 247 250 252;
+      --color-bg-soft: 241 245 249;
+      --color-card: 255 255 255;
+      --color-text: 15 23 42;
+      --color-muted: 71 85 105;
+      --color-border: 226 232 240;
+      --color-accent: 14 165 233;
+      --color-accent-2: 34 197 94;
+      --color-success: 22 163 74;
     }
 
-    * {
-      box-sizing: border-box;
+    .dark {
+      --color-bg: 2 6 23;
+      --color-bg-soft: 15 23 42;
+      --color-card: 15 23 42;
+      --color-text: 241 245 249;
+      --color-muted: 148 163 184;
+      --color-border: 51 65 85;
+      --color-accent: 56 189 248;
+      --color-accent-2: 74 222 128;
+      --color-success: 74 222 128;
+    }
+
+    html {
+      overflow-x: clip;
     }
 
     body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #ffffff;
-      color: #111111;
-      font-family: "Inter", sans-serif;
+      overflow-x: clip;
+      background:
+        radial-gradient(circle at top left, rgba(14, 165, 233, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 10%, rgba(34, 197, 94, 0.12), transparent 28%),
+        rgb(var(--color-bg));
+      color: rgb(var(--color-text));
     }
 
-    main {
-      width: min(28rem, calc(100vw - 2rem));
-      text-align: center;
+    .glass-line {
+      background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.25), transparent);
     }
 
-    .icon {
-      width: 3rem;
-      height: 3rem;
-      margin: 0 auto 1rem;
-      display: block;
-      color: #111111;
+    .feature-card {
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease;
     }
 
-    h1 {
-      margin: 0 0 0.5rem;
-      font-size: 1.5rem;
-      font-weight: 600;
+    .feature-card:hover,
+    .feature-card:focus-within {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.12);
+      border-color: rgba(56, 189, 248, 0.45);
     }
 
-    p {
-      margin: 0;
-      font-size: 1rem;
-      line-height: 1.5;
-      color: #444444;
+    .faq-panel {
+      transition: max-height 280ms ease, opacity 220ms ease, transform 220ms ease;
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-4px);
+      overflow: hidden;
+    }
+
+    .faq-item[data-open="true"] .faq-panel {
+      max-height: 14rem;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .faq-chevron {
+      transition: transform 220ms ease;
+    }
+
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .count-up {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-grid {
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.78), rgba(255,255,255,0.42)),
+        linear-gradient(135deg, rgba(56,189,248,0.14), rgba(74,222,128,0.10));
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      backdrop-filter: blur(14px);
+    }
+
+    .dark .hero-grid {
+      background:
+        linear-gradient(135deg, rgba(15,23,42,0.86), rgba(15,23,42,0.64)),
+        linear-gradient(135deg, rgba(56,189,248,0.12), rgba(74,222,128,0.08));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
-<body>
-  <main>
-    <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M12 3L4 7V12C4 17 7.4 20.9 12 22C16.6 20.9 20 17 20 12V7L12 3Z" stroke="currentColor" stroke-width="1.5"/>
-      <path d="M9.5 12L11.25 13.75L15 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <h1>Open for Editing</h1>
-    <p>Agent: edit this page freely and keep it simple.</p>
+<body class="antialiased selection:bg-accent/20 selection:text-text">
+  <header class="sticky top-0 z-40 border-b border-border/70 bg-bg/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <a href="#top" class="flex items-center gap-3 font-semibold tracking-tight text-text">
+        <span class="grid h-10 w-10 place-items-center rounded-2xl bg-accent text-sm font-bold text-white shadow-soft">P</span>
+        <span>PeakForm Coaching</span>
+      </a>
+
+      <nav class="hidden items-center gap-8 md:flex" aria-label="Primary">
+        <a href="#results" class="text-sm font-medium text-muted transition hover:text-text">Results</a>
+        <a href="#program" class="text-sm font-medium text-muted transition hover:text-text">Program</a>
+        <a href="#coaching" class="text-sm font-medium text-muted transition hover:text-text">Coaching</a>
+        <a href="#faq" class="text-sm font-medium text-muted transition hover:text-text">FAQ</a>
+      </nav>
+
+      <button id="themeToggle" type="button" class="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-text shadow-sm transition hover:-translate-y-0.5 hover:shadow-lift focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
+        <span aria-hidden="true">◐</span>
+        <span class="hidden sm:inline">Theme</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+        <div class="max-w-3xl">
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-4 py-2 text-sm font-medium text-accent">
+            <span class="h-2 w-2 rounded-full bg-accent"></span>
+            Coaching built for busy schedules
+          </div>
+
+          <h1 class="max-w-4xl text-4xl font-semibold tracking-tight text-text sm:text-5xl lg:text-6xl">
+            Get stronger, leaner, and more consistent without living in the gym.
+          </h1>
+
+          <p class="mt-6 max-w-2xl text-lg leading-8 text-muted">
+            PeakForm gives you a clear training plan, realistic nutrition habits, and weekly accountability so you can make visible progress while keeping work, family, and life intact.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#cta" class="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-sky-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
+              Book a free consult
+            </a>
+            <a href="#program" class="inline-flex items-center justify-center rounded-full border border-border bg-card px-6 py-3.5 text-sm font-semibold text-text transition hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
+              See how it works
+            </a>
+          </div>
+
+          <div class="mt-10 grid max-w-2xl gap-4 sm:grid-cols-3">
+            <div class="rounded-2xl border border-border bg-card p-4 shadow-sm">
+              <p class="text-sm text-muted">Weekly check-ins</p>
+              <p class="mt-1 text-2xl font-semibold count-up">1:1</p>
+            </div>
+            <div class="rounded-2xl border border-border bg-card p-4 shadow-sm">
+              <p class="text-sm text-muted">Training focus</p>
+              <p class="mt-1 text-2xl font-semibold count-up">Strength + habit</p>
+            </div>
+            <div class="rounded-2xl border border-border bg-card p-4 shadow-sm">
+              <p class="text-sm text-muted">Plan style</p>
+              <p class="mt-1 text-2xl font-semibold count-up">Flexible</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-grid rounded-[2rem] p-5 shadow-soft sm:p-7">
+          <div class="rounded-[1.5rem] border border-border/70 bg-card p-6 shadow-sm">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="text-sm font-medium text-muted">This week</p>
+                <h2 class="mt-1 text-2xl font-semibold text-text">Your coaching snapshot</h2>
+              </div>
+              <div class="rounded-full bg-success/10 px-3 py-1 text-sm font-semibold text-success">On track</div>
+            </div>
+
+            <div class="mt-6 grid gap-4">
+              <div class="rounded-2xl bg-bgSoft p-4">
+                <div class="flex items-center justify-between gap-3">
+                  <span class="font-medium text-text">Training sessions completed</span>
+                  <span class="text-sm font-semibold text-accent">4 of 4</span>
+                </div>
+                <div class="mt-3 h-2 rounded-full bg-border/70">
+                  <div class="h-2 rounded-full bg-gradient-to-r from-accent to-accent2" style="width: 100%"></div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-bgSoft p-4">
+                <div class="flex items-center justify-between gap-3">
+                  <span class="font-medium text-text">Protein target hit</span>
+                  <span class="text-sm font-semibold text-accent">5 days</span>
+                </div>
+                <div class="mt-3 h-2 rounded-full bg-border/70">
+                  <div class="h-2 rounded-full bg-gradient-to-r from-accent2 to-accent" style="width: 71%"></div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-bgSoft p-4">
+                <div class="flex items-center justify-between gap-3">
+                  <span class="font-medium text-text">Energy & recovery</span>
+                  <span class="text-sm font-semibold text-accent">Improving</span>
+                </div>
+                <p class="mt-2 text-sm leading-6 text-muted">
+                  Adjusted volume, better sleep routines, and smarter food choices keep momentum moving without burnout.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="border-y border-border/70 bg-bgSoft/70">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Proof & momentum</p>
+            <h2 class="mt-4 text-3xl font-semibold tracking-tight text-text sm:text-4xl">
+              Coaching that turns good intentions into visible progress.
+            </h2>
+            <p class="mt-4 max-w-xl text-base leading-7 text-muted">
+              The goal is not perfection. It is repeatable wins: better lifts, more energy, improved consistency, and a plan you can actually keep.
+            </p>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <article class="rounded-3xl border border-border bg-card p-6 shadow-sm">
+              <p class="text-sm font-medium text-muted">Clarity</p>
+              <h3 class="mt-2 text-xl font-semibold text-text">One plan, no guesswork</h3>
+              <p class="mt-3 text-sm leading-6 text-muted">Your sessions, nutrition, and recovery strategy all point in the same direction.</p>
+            </article>
+            <article class="rounded-3xl border border-border bg-card p-6 shadow-sm">
+              <p class="text-sm font-medium text-muted">Accountability</p>
+              <h3 class="mt-2 text-xl font-semibold text-text">Check-ins that keep you honest</h3>
+              <p class="mt-3 text-sm leading-6 text-muted">Weekly feedback keeps you moving and catches small issues before they become big ones.</p>
+            </article>
+            <article class="rounded-3xl border border-border bg-card p-6 shadow-sm">
+              <p class="text-sm font-medium text-muted">Adaptability</p>
+              <h3 class="mt-2 text-xl font-semibold text-text">Built around your schedule</h3>
+              <p class="mt-3 text-sm leading-6 text-muted">Travel, long workdays, and family commitments are part of the plan, not a reason to quit.</p>
+            </article>
+            <article class="rounded-3xl border border-border bg-card p-6 shadow-sm">
+              <p class="text-sm font-medium text-muted">Confidence</p>
+              <h3 class="mt-2 text-xl font-semibold text-text">Progress you can feel</h3>
+              <p class="mt-3 text-sm leading-6 text-muted">We prioritize sustainable habits so your results stick after the first few wins.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="program" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Program</p>
+          <h2 class="mt-4 text-3xl font-semibold tracking-tight text-text sm:text-4xl">Simple structure. Serious results.</h2>
+        </div>
+        <p class="max-w-2xl text-base leading-7 text-muted">
+          The experience is designed to feel clear, personal, and efficient from the first call through every weekly adjustment.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-5 lg:grid-cols-3">
+        <article class="feature-card rounded-[1.75rem] border border-border bg-card p-6 shadow-sm">
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/10 text-lg font-bold text-accent">01</div>
+          <h3 class="mt-5 text-xl font-semibold text-text">Assess and set direction</h3>
+          <p class="mt-3 leading-7 text-muted">We review your current training, habits, and goals, then set a realistic starting point.</p>
+        </article>
+
+        <article class="feature-card rounded-[1.75rem] border border-border bg-card p-6 shadow-sm">
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent2/10 text-lg font-bold text-accent2">02</div>
+          <h3 class="mt-5 text-xl font-semibold text-text">Train with a plan that evolves</h3>
+          <p class="mt-3 leading-7 text-muted">Your workouts progress weekly, so the workload matches your recovery and performance.</p>
+        </article>
+
+        <article class="feature-card rounded-[1.75rem] border border-border bg-card p-6 shadow-sm">
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-success/10 text-lg font-bold text-success">03</div>
+          <h3 class="mt-5 text-xl font-semibold text-text">Refine based on real feedback</h3>
+          <p class="mt-3 leading-7 text-muted">Nutrition, sleep, and workload are adjusted based on what is actually happening each week.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="coaching" class="border-y border-border/70 bg-bgSoft/70">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-start">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Who it helps</p>
+            <h2 class="mt-4 text-3xl font-semibold tracking-tight text-text sm:text-4xl">Made for people who want structure without extremes.</h2>
+            <p class="mt-4 max-w-xl text-base leading-7 text-muted">
+              Whether you are rebuilding momentum or pushing for a new performance goal, the approach stays practical and sustainable.
+            </p>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="rounded-3xl border border-border bg-card p-6 shadow-sm">
+              <h3 class="text-lg font-semibold text-text">Busy professionals</h3>
+              <p class="mt-3 text-sm leading-6 text-muted">Need efficient sessions, realistic nutrition, and enough flexibility to survive a packed week.</p>
+            </div>
+            <div class="rounded-3xl border border-border bg-card p-6 shadow-sm">
+              <h3 class="text-lg font-semibold text-text">Restarting after a setback</h3>
+              <p class="mt-3 text-sm leading-6 text-muted">Want a calm plan that rebuilds consistency, confidence, and strength without overwhelm.</p>
+            </div>
+            <div class="rounded-3xl border border-border bg-card p-6 shadow-sm">
+              <h3 class="text-lg font-semibold text-text">Fat loss with structure</h3>
+              <p class="mt-3 text-sm leading-6 text-muted">Prefer habits and accountability over crash diets, extremes, and short-term fixes.</p>
+            </div>
+            <div class="rounded-3xl border border-border bg-card p-6 shadow-sm">
+              <h3 class="text-lg font-semibold text-text">Strength-focused clients</h3>
+              <p class="mt-3 text-sm leading-6 text-muted">Want better lifts, better technique, and a plan that supports performance progression.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent">FAQ</p>
+        <h2 class="mt-4 text-3xl font-semibold tracking-tight text-text sm:text-4xl">Straight answers, no hype.</h2>
+      </div>
+
+      <div class="mt-10 space-y-4" data-faq>
+        <div class="faq-item rounded-3xl border border-border bg-card p-5 shadow-sm" data-open="true">
+          <button type="button" class="flex w-full items-center justify-between gap-4 text-left" aria-expanded="true">
+            <span class="text-lg font-semibold text-text">Do I need to be fit already to start?</span>
+            <span class="faq-chevron text-muted" aria-hidden="true">⌄</span>
+          </button>
+          <div class="faq-panel">
+            <p class="pt-4 leading-7 text-muted">No. The program is designed to meet you where you are and build from your current baseline.</p>
+          </div>
+        </div>
+
+        <div class="faq-item rounded-3xl border border-border bg-card p-5 shadow-sm" data-open="false">
+          <button type="button" class="flex w-full items-center justify-between gap-4 text-left" aria-expanded="false">
+            <span class="text-lg font-semibold text-text">What if my schedule changes week to week?</span>
+            <span class="faq-chevron text-muted" aria-hidden="true">⌄</span>
+          </button>
+          <div class="faq-panel">
+            <p class="pt-4 leading-7 text-muted">That is exactly why the coaching is flexible. Sessions and targets are adjusted around your actual availability.</p>
+          </div>
+        </div>
+
+        <div class="faq-item rounded-3xl border border-border bg-card p-5 shadow-sm" data-open="false">
+          <button type="button" class="flex w-full items-center justify-between gap-4 text-left" aria-expanded="false">
+            <span class="text-lg font-semibold text-text">How fast will I see results?</span>
+            <span class="faq-chevron text-muted" aria-hidden="true">⌄</span>
+          </button>
+          <div class="faq-panel">
+            <p class="pt-4 leading-7 text-muted">You should notice better consistency and energy first. Visible changes follow when the plan is repeated long enough to compound.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div class="rounded-[2rem] border border-border bg-card p-8 shadow-soft sm:p-10 lg:p-12">
+        <div class="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Start here</p>
+            <h2 class="mt-4 text-3xl font-semibold tracking-tight text-text sm:text-4xl">Ready for a plan that fits your life?</h2>
+            <p class="mt-4 max-w-2xl text-base leading-7 text-muted">
+              Book a free consult and we will map the fastest realistic path to your goal — with training, habits, and accountability built in.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-3 sm:flex-row lg:justify-end">
+            <a href="mailto:coach@peakform.com" class="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-sky-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
+              Email to book
+            </a>
+            <a href="#top" class="inline-flex items-center justify-center rounded-full border border-border bg-bgSoft px-6 py-3.5 text-sm font-semibold text-text transition hover:-translate-y-0.5 hover:border-accent/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
+              Back to top
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="border-t border-border/70 bg-bgSoft/60">
+    <div class="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+      <div>
+        <div class="font-semibold text-text">PeakForm Coaching</div>
+        <p class="mt-1 text-sm text-muted">Practical fitness coaching for lasting progress.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 text-sm text-muted">
+        <a href="#results" class="transition hover:text-text">Results</a>
+        <a href="#program" class="transition hover:text-text">Program</a>
+        <a href="#faq" class="transition hover:text-text">FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const faqItems = document.querySelectorAll('.faq-item');
+
+      const initTheme = () => {
+        const savedTheme = localStorage.getItem('peakform-theme');
+        if (savedTheme === 'dark') {
+          root.classList.add('dark');
+        } else if (savedTheme === 'light') {
+          root.classList.remove('dark');
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          root.classList.add('dark');
+        }
+
+        themeToggle?.addEventListener('click', () => {
+          const nextTheme = root.classList.contains('dark') ? 'light' : 'dark';
+          root.classList.toggle('dark');
+          localStorage.setItem('peakform-theme', nextTheme);
+        });
+      };
+
+      const initFaq = () => {
+        faqItems.forEach((item) => {
+          const button = item.querySelector('button');
+          if (!button) return;
+
+          button.addEventListener('click', () => {
+            const isOpen = item.getAttribute('data-open') === 'true';
+
+            faqItems.forEach((other) => {
+              other.setAttribute('data-open', 'false');
+              const otherButton = other.querySelector('button');
+              if (otherButton) otherButton.setAttribute('aria-expanded', 'false');
+            });
+
+            item.setAttribute('data-open', String(!isOpen));
+            button.setAttribute('aria-expanded', String(!isOpen));
+          });
+        });
+      };
+
+      const initScrollReveals = () => {
+        const cards = document.querySelectorAll('.feature-card, .rounded-3xl, .hero-grid');
+        if (!('IntersectionObserver' in window)) return;
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.style.opacity = '1';
+              entry.target.style.transform = 'translateY(0)';
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        cards.forEach((card) => {
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(14px)';
+          card.style.transition = 'opacity 500ms ease, transform 500ms ease';
+          observer.observe(card);
+        });
+      };
+
+      initTheme();
+      initFaq();
+      initScrollReveals();
+    })();
+  </script>
 </body>
 </html>
